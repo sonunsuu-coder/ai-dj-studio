@@ -1,0 +1,62 @@
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+spring:
+  application:
+    name: ai-dj-studio
+  r2dbc:
+    url: ${DB_URL:r2dbc:h2:file:///./data/aidj;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+  codec:
+    max-in-memory-size: 2MB
+  web:
+    resources:
+      static-locations:
+        - ${WEB_DIST_LOCATION:file:../frontend/dist/}
+        - classpath:/static/
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:}
+    access-token-minutes: ${JWT_ACCESS_MINUTES:30}
+    refresh-token-days: ${JWT_REFRESH_DAYS:7}
+  media:
+    directory: ${MEDIA_DIR:./uploads}
+    public-prefix: /media
+  seed:
+    enabled: ${SEED_ENABLED:true}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  playback:
+    outro-window-seconds: ${OUTRO_WINDOW_SECONDS:12}
+    auto-advance: ${AUTO_ADVANCE:true}
+    tick-millis: ${PLAYBACK_TICK_MILLIS:1000}
+  ai:
+    provider: ${AI_PROVIDER:template}
+    base-url: ${AI_BASE_URL:}
+    model: ${AI_MODEL:}
+    api-key: ${AI_API_KEY:}
+    timeout-seconds: ${AI_TIMEOUT_SECONDS:12}
+
+logging:
+  level:
+    com.spotify.aidj: INFO
+    org.springframework.r2dbc: WARN
+    org.springframework.security: WARN

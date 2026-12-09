@@ -1,0 +1,47 @@
+# ---- Build output ----
+backend/target/
+frontend/dist/
+frontend/node_modules/
+*.class
+
+# Maven wrapper binary (fetched on first run)
+.mvn/wrapper/maven-wrapper.jar
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# ---- Runtime data ----
+backend/data/
+data/
+backend/uploads/
+uploads/
+*.mv.db
+*.trace.db
+
+# ---- Logs ----
+*.log
+*.err.log
+backend/run*.log
+backend/test-run.log
+
+# ---- Local environment & secrets ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---- Editor / OS noise ----
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Misc ----
+backend/cp.txt
+HELP.md

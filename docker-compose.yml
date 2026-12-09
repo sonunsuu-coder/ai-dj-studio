@@ -1,0 +1,25 @@
+# PostgreSQL for the spec-compliant database path.
+#   docker compose up -d
+#   cd backend && .\mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=postgres
+# The app defaults to H2 file storage when no profile is active, so Docker is optional.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: aidj-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: aidj
+      POSTGRES_USER: aidj
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aidj_dev_password}
+    ports:
+      - "5433:5432"
+    volumes:
+      - aidj_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aidj -d aidj"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  aidj_pgdata:

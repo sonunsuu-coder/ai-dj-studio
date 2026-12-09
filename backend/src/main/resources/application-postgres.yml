@@ -1,0 +1,13 @@
+spring:
+  r2dbc:
+    url: ${DB_URL:r2dbc:postgresql://localhost:5433/aidj}
+    username: ${DB_USER:aidj}
+    password: ${DB_PASSWORD:aidj_dev_password}
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+logging:
+  level:
+    org.springframework.r2dbc: WARN

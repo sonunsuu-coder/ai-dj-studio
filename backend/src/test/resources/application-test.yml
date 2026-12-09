@@ -1,0 +1,39 @@
+server:
+  port: 0
+
+spring:
+  r2dbc:
+    url: r2dbc:h2:mem:///aidjtest;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+  web:
+    resources:
+      static-locations: classpath:/static/
+
+app:
+  jwt:
+    secret: test-only-secret-0123456789abcdef0123456789abcdef0123456789abcdef
+    access-token-minutes: 30
+    refresh-token-days: 7
+  media:
+    directory: ./target/test-media
+    public-prefix: /media
+  seed:
+    enabled: true
+  playback:
+    auto-advance: false
+    tick-millis: 5000
+    outro-window-seconds: 12
+  ai:
+    provider: template
+    timeout-seconds: 5
+
+logging:
+  level:
+    com.spotify.aidj: WARN
+    org.springframework: WARN
+    org.springframework.r2dbc: WARN
